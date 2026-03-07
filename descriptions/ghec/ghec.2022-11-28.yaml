@@ -2408,8 +2408,8 @@ paths:
                   type: string
                 image_id:
                   description: The unique identifier of the runner image. To list
-                    all available images, use `GET /actions/hosted-runners/images/github-owned`
-                    or `GET /actions/hosted-runners/images/partner`.
+                    available images, use `GET /actions/hosted-runners/images/github-owned`,
+                    `GET /actions/hosted-runners/images/partner`, or `GET /actions/hosted-runners/images/custom`.
                   type: string
                 image_version:
                   description: The version of the runner image to deploy. This is
@@ -14667,8 +14667,8 @@ paths:
                   type: string
                 image_id:
                   description: The unique identifier of the runner image. To list
-                    all available images, use `GET /actions/hosted-runners/images/github-owned`
-                    or `GET /actions/hosted-runners/images/partner`.
+                    available images, use `GET /actions/hosted-runners/images/github-owned`,
+                    `GET /actions/hosted-runners/images/partner`, or `GET /actions/hosted-runners/images/custom`.
                   type: string
                 image_version:
                   description: The version of the runner image to deploy. This is
@@ -30141,6 +30141,7 @@ paths:
       - "$ref": "#/components/parameters/org"
       - "$ref": "#/components/parameters/per-page"
       - "$ref": "#/components/parameters/page"
+      - "$ref": "#/components/parameters/team-type"
       responses:
         '200':
           description: Response
@@ -33541,6 +33542,7 @@ paths:
       - "$ref": "#/components/parameters/per-page"
       - "$ref": "#/components/parameters/page"
       - "$ref": "#/components/parameters/artifact-name"
+      - "$ref": "#/components/parameters/direction"
       responses:
         '200':
           description: Response
@@ -93702,20 +93704,6 @@ components:
           - merge_method
           - min_entries_to_merge
           - min_entries_to_merge_wait_minutes
-    repository-rule-params-copilot-code-review-analysis-tool:
-      title: CopilotCodeReviewAnalysisTool
-      description: A tool that must provide code review results for this rule to pass.
-      type: object
-      properties:
-        name:
-          type: string
-          description: The name of a code review analysis tool
-          enum:
-          - CodeQL
-          - ESLint
-          - PMD
-      required:
-      - name
     repository-rule:
       title: Repository Rule
       type: object
@@ -258716,6 +258704,19 @@ components:
       required: false
       schema:
         type: string
+    team-type:
+      name: team_type
+      description: Filter team results by their type. For more information, see "[What
+        kind of team should I use?](https://docs.github.com/enterprise-cloud@latest//enterprise-cloud@latest/admin/concepts/enterprise-fundamentals/teams-in-an-enterprise#what-kind-of-team-should-i-use)"
+      in: query
+      required: false
+      schema:
+        type: string
+        enum:
+        - all
+        - enterprise
+        - organization
+        default: all
     security-product:
       name: security_product
       in: path

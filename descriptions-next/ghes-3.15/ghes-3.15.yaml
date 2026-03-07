@@ -21450,6 +21450,7 @@ paths:
       - "$ref": "#/components/parameters/per-page"
       - "$ref": "#/components/parameters/page"
       - "$ref": "#/components/parameters/artifact-name"
+      - "$ref": "#/components/parameters/direction"
       responses:
         '200':
           description: Response

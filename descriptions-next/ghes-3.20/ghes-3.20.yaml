@@ -26024,6 +26024,7 @@ paths:
       - "$ref": "#/components/parameters/per-page"
       - "$ref": "#/components/parameters/page"
       - "$ref": "#/components/parameters/artifact-name"
+      - "$ref": "#/components/parameters/direction"
       responses:
         '200':
           description: Response
@@ -88852,20 +88853,6 @@ components:
               type: boolean
               description: Copilot automatically reviews each new push to the pull
                 request.
-    repository-rule-params-copilot-code-review-analysis-tool:
-      title: CopilotCodeReviewAnalysisTool
-      description: A tool that must provide code review results for this rule to pass.
-      type: object
-      properties:
-        name:
-          type: string
-          description: The name of a code review analysis tool
-          enum:
-          - CodeQL
-          - ESLint
-          - PMD
-      required:
-      - name
     repository-rule:
       title: Repository Rule
       type: object

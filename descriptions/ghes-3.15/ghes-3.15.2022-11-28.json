@@ -29480,6 +29480,9 @@
           },
           {
             "$ref": "#/components/parameters/artifact-name"
+          },
+          {
+            "$ref": "#/components/parameters/direction"
           }
         ],
         "responses": {

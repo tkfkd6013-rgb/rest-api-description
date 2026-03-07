@@ -20584,8 +20584,8 @@ paths:
                   type: string
                 image_id:
                   description: The unique identifier of the runner image. To list
-                    all available images, use `GET /actions/hosted-runners/images/github-owned`
-                    or `GET /actions/hosted-runners/images/partner`.
+                    available images, use `GET /actions/hosted-runners/images/github-owned`,
+                    `GET /actions/hosted-runners/images/partner`, or `GET /actions/hosted-runners/images/custom`.
                   type: string
                 image_version:
                   description: The version of the runner image to deploy. This is
@@ -46868,6 +46868,18 @@ paths:
       - *67
       - *17
       - *19
+      - name: team_type
+        description: Filter team results by their type. For more information, see
+          "[What kind of team should I use?](https://docs.github.com/enterprise-cloud@latest/admin/concepts/enterprise-fundamentals/teams-in-an-enterprise#what-kind-of-team-should-i-use)"
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - all
+          - enterprise
+          - organization
+          default: all
       responses:
         '200':
           description: Response
@@ -52978,6 +52990,7 @@ paths:
       - *17
       - *19
       - *368
+      - *53
       responses:
         '200':
           description: Response
